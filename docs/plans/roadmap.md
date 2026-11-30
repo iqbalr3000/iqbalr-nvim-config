@@ -1,0 +1,23 @@
+# nvim-config — Roadmap
+
+Status: `todo` → `draft` (being discussed) → `spec` (spec agreed) → `building` → `done`.
+**`done` is set only by the user** after checking. The agent moves items up to `building`
+and reports that the work is ready to check.
+
+## Milestones
+
+| # | Feature | Spec | Status |
+|---|---|---|---|
+| 1 | Neovim setup (terminal, base config, Claude Code flow) | [spec](spec-neovim-setup.md) | building |
+
+## Backlog
+
+| Item | Kind | Notes |
+|---|---|---|
+
+## Log
+
+| Date | Item | Notes |
+|---|---|---|
+| 2026-11-30 | Neovim setup (built, awaiting user check) | LazyVim starter + 8 extras in `lazyvim.json`; plugin specs for claudecode (`provider = "none"`), codediff (`<leader>gv/gH/gR`), tokyonight transparent, vtsls formatting off, Tailwind root without `.git`; `:Tutor` re-enabled; README + CHEATSHEET. Tools: neovim via brew, rg/fd/lazygit from GitHub release binaries (no bottles on macOS 14), tree-sitter CLI linked from Mason. Verified headless: clean start, `:checkhealth lazyvim` only the `fzf` warning, Prettier formats only in Prettier repos, Tailwind LSP only in Tailwind repos. Not yet checked: interactive UI, Claude `/ide`, iTerm2 settings |
+| 2026-11-30 | Terminal look (iterated with the user) | Split panes replaced by two full-size tabs. Ghostty and WezTerm tried and uninstalled; back to iTerm2 with a Dynamic Profile (Tokyo Night Moon, font 13, background image with a baked-in dark panel, margins 136/64, native full screen, tab bar hidden in full screen). User likes the look. Still unchecked: Claude `/ide` across tabs + diff accept, CodeDiff/lazygit UI |
