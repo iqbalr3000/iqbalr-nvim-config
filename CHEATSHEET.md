@@ -25,7 +25,7 @@
 | `<leader>/` | Search text in the project |
 | `<leader>fr` | Recent files |
 | `<leader>,` | Open buffers (files you have open) |
-| `<leader>e` | File explorer |
+| `<leader>e` / `<leader>E` | File explorer at project root / at the folder nvim was opened in (same folder when opened from the repo root) |
 | `Shift+h` / `Shift+l` | Previous / next buffer |
 | `<leader>bd` | Close current buffer |
 
@@ -42,6 +42,7 @@
 | `]d` / `[d` | Next / previous diagnostic |
 | `<leader>xx` | All diagnostics (Trouble) |
 | `<leader>cf` | Format file |
+| `<leader>cp` | Markdown preview in the browser (toggle) |
 
 ## Claude Code
 
@@ -61,17 +62,15 @@ setup runs Claude in its own tab, so they don't apply.
 
 | Key | Does |
 |---|---|
-| `<leader>gv` | Review all changes side by side (CodeDiff) |
-| `<leader>gH` / `<leader>gR` | File history / repo history (CodeDiff) |
+| `<leader>ge` | Explorer showing only changed files (neo-tree git status) |
+| `<leader>gs` | Changed files in a picker with diff preview |
+| `<leader>gf` / `<leader>gl` | File history / repo history (picker) |
 | `<leader>gg` | lazygit: stage, commit, push |
 | `]h` / `[h` | Next / previous changed hunk in the file |
 | `<leader>ghp` | Preview hunk |
 | `<leader>ghs` / `<leader>ghr` | Stage / reset hunk |
 | `<leader>ghb` | Blame line (who changed it, in a popup) |
 | `<leader>gb` | Git log of the current line (picker) |
-
-Inside CodeDiff: `]f` / `[f` next / previous file, `]c` / `[c` next / previous change,
-`-` stage file, `t` side-by-side ↔ inline, `g?` help, `q` close.
 
 ## Windows and tabs
 

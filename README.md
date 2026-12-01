@@ -9,7 +9,8 @@ in one, Neovim in the other, linked through
 What's on top of the LazyVim defaults:
 
 - Extras: `ai.claudecode`, `lang.typescript`, `linting.eslint`, `formatting.prettier`,
-  `lang.tailwind`, `lang.json`, `lang.docker`, `lang.markdown` (see `lazyvim.json`)
+  `lang.tailwind`, `lang.json`, `lang.docker`, `lang.markdown`, `ui.smear-cursor`
+  (see `lazyvim.json`)
 - Prettier only formats in projects that have a Prettier config
   (`lua/config/options.lua`), and vtsls never formats (`lua/plugins/vtsls.lua`), so
   Biome projects are left alone
@@ -17,8 +18,8 @@ What's on top of the LazyVim defaults:
   (`lua/plugins/tailwind.lua`)
 - claudecode.nvim with `provider = "none"`: Claude runs in its own terminal tab, not
   inside Neovim (`lua/plugins/claudecode.lua`)
-- [codediff.nvim](https://github.com/esmuellert/codediff.nvim) for side-by-side review of
-  changes and history (`lua/plugins/codediff.lua`)
+- neo-tree only for `<Space>ge`, a tree of just the changed files; `<Space>e` stays the
+  snacks explorer (`lua/plugins/neo-tree.lua`)
 - tokyonight with a transparent background, so the terminal background shows through
   (`lua/plugins/colorscheme.lua`)
 - `:Tutor` re-enabled (`lua/config/lazy.lua`)
@@ -126,7 +127,7 @@ the picker is snacks, which doesn't need it.
 3. Back in tab 1 (`Cmd+1`), type `/ide` and pick Neovim.
 4. Claude's edit proposals open as a diff in the Neovim tab (`Cmd+2`): `<Space>aa`
    accepts, `<Space>ad` rejects.
-5. Before committing, review with `<Space>gv` (CodeDiff) or `<Space>gg` (lazygit).
+5. Before committing, review with `<Space>ge` (changed files) or `<Space>gg` (lazygit).
 
 Run `nvim` before `/ide`: Claude can only connect to a Neovim that is already running
 in the same project folder.
