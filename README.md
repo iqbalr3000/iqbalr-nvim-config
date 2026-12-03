@@ -20,8 +20,15 @@ What's on top of the LazyVim defaults:
   inside Neovim (`lua/plugins/claudecode.lua`)
 - neo-tree only for `<Space>ge`, a tree of just the changed files; `<Space>e` stays the
   snacks explorer (`lua/plugins/neo-tree.lua`)
-- tokyonight with a transparent background, so the terminal background shows through
+- tokyonight with a transparent background, so the terminal background shows through,
+  no italic keywords, stronger diff colors and a dim scope line
   (`lua/plugins/colorscheme.lua`)
+- Absolute line numbers (`lua/config/options.lua`) and inlay hints off by default,
+  `<Space>uh` toggles them (`lua/plugins/inlay-hints.lua`)
+- `<Space>gv` toggles review highlights in the open file: changed lines and changed
+  words colored (`lua/plugins/gitsigns.lua`)
+- lazygit draws on a solid background, so windows behind it don't show through
+  (`lua/plugins/lazygit.lua`), and renders diffs with delta (`lazygit/config.yml`)
 - `:Tutor` re-enabled (`lua/config/lazy.lua`)
 
 Daily keys are in [CHEATSHEET.md](CHEATSHEET.md). Design decisions are in
@@ -36,7 +43,7 @@ brew install neovim
 brew install --cask font-jetbrains-mono-nerd-font
 ```
 
-ripgrep, fd and lazygit come from their GitHub release binaries into `~/.local/bin`
+ripgrep, fd, lazygit and delta come from their GitHub release binaries into `~/.local/bin`
 (must be on `PATH`). On macOS 14, Homebrew has no bottles, so `brew install ripgrep fd`
 compiles Rust and LLVM from source, which takes hours on an 8 GB machine.
 
@@ -46,13 +53,16 @@ cd "$(mktemp -d)"
 curl -fsSLO https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz
 curl -fsSLO https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-apple-darwin.tar.gz
 curl -fsSLO https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_darwin_arm64.tar.gz
+curl -fsSLO https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-aarch64-apple-darwin.tar.gz
 
 tar -xzf ripgrep-16.0.0-aarch64-apple-darwin.tar.gz
 tar -xzf fd-v10.5.2-aarch64-apple-darwin.tar.gz
 tar -xzf lazygit_0.66.3_darwin_arm64.tar.gz lazygit
+tar -xzf delta-0.23.0-aarch64-apple-darwin.tar.gz
 
 mkdir -p ~/.local/bin
-cp ripgrep-16.0.0-aarch64-apple-darwin/rg fd-v10.5.2-aarch64-apple-darwin/fd lazygit ~/.local/bin/
+cp ripgrep-16.0.0-aarch64-apple-darwin/rg fd-v10.5.2-aarch64-apple-darwin/fd lazygit \
+  delta-0.23.0-aarch64-apple-darwin/delta ~/.local/bin/
 ```
 
 To update one of them, repeat its lines with the newer version from the release page.
@@ -66,6 +76,9 @@ Xcode Command Line Tools (Treesitter compiles parsers).
 ln -s ~/Documents/Development/Personal/nvim-config ~/.config/nvim
 ln -s ~/Documents/Development/Personal/nvim-config/iterm2/tokyonight-moon.json \
   ~/Library/Application\ Support/iTerm2/DynamicProfiles/tokyonight-moon.json
+mkdir -p ~/Library/Application\ Support/lazygit
+ln -s ~/Documents/Development/Personal/nvim-config/lazygit/config.yml \
+  ~/Library/Application\ Support/lazygit/config.yml
 ```
 
 ### 3. iTerm2

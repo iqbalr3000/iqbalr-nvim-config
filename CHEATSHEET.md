@@ -65,7 +65,8 @@ setup runs Claude in its own tab, so they don't apply.
 | `<leader>ge` | Explorer showing only changed files (neo-tree git status) |
 | `<leader>gs` | Changed files in a picker with diff preview |
 | `<leader>gf` / `<leader>gl` | File history / repo history (picker) |
-| `<leader>gg` | lazygit: stage, commit, push |
+| `<leader>gg` | lazygit: stage, commit, push (diffs rendered by delta) |
+| `<leader>gv` | Toggle review highlights: changed lines and changed words colored in the file |
 | `]h` / `[h` | Next / previous changed hunk in the file |
 | `<leader>ghp` | Preview hunk |
 | `<leader>ghs` / `<leader>ghr` | Stage / reset hunk |

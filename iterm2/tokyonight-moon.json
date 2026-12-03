@@ -3,11 +3,11 @@
     {
       "Name": "Tokyo Night Moon",
       "Guid": "B7D4C689-F00A-4E56-92DD-493BA13ECC8E",
-      "Normal Font": "JetBrainsMonoNF-Regular 13",
+      "Normal Font": "JetBrainsMonoNF-Regular 12",
       "Transparency": 0,
       "Background Image Location": "/Users/iqbalramadhan/Documents/Pictures/anime-moon-landscape-terminal.jpg",
       "Background Image Mode": 2,
-      "Blend": 0.3,
+      "Blend": 0.6,
       "Option Key Sends": 2,
       "Ansi 0 Color": { "Red Component": 0.106, "Green Component": 0.114, "Blue Component": 0.169, "Alpha Component": 1, "Color Space": "sRGB" },
       "Ansi 1 Color": { "Red Component": 1, "Green Component": 0.459, "Blue Component": 0.498, "Alpha Component": 1, "Color Space": "sRGB" },
